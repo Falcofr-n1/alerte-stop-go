@@ -1,0 +1,18 @@
+{
+  "name": "Alerte - Stop & Go (RATP)",
+  "short_name": "Stop & Go",
+  "description": "Fiche d'Arrêt de Chantier & Export Outlook",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#DC2626",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
