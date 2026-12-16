@@ -128,23 +128,23 @@
 
 <!-- Formulaire de saisie (Gauche) -->
 <div id="mobileFormSection" class="w-full lg:w-1/2 bg-white p-3.5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
-    <!-- En-tête optimisé mobile (< 640px) et strictement identique sur desktop (sm:) -->
+    <!-- En-tête : optimisé mobile (< 640px) et inchangé sur ordinateur (sm:) -->
     <div class="border-b border-slate-100 pb-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
-        <div class="flex items-start sm:items-center justify-between gap-2 min-w-0 flex-1">
-            <div class="flex items-start sm:items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-xs shrink-0 mt-0.5 sm:mt-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="flex items-center justify-between gap-2 min-w-0 flex-1">
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex flex-wrap sm:flex-nowrap items-center sm:items-baseline gap-1.5 sm:gap-2">
-                        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight sm:truncate">Alerte - Stop &amp; Go</h2>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 whitespace-nowrap shrink-0">Sécurité RATP</span>
+                    <div class="flex items-baseline gap-2">
+                        <h2 class="text-[16px] sm:text-xl font-extrabold text-slate-900 tracking-tight whitespace-nowrap truncate">Alerte - Stop &amp; Go</h2>
+                        <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200 whitespace-nowrap shrink-0">Sécurité RATP</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 leading-snug mt-0.5 sm:mt-0 whitespace-normal sm:truncate">Fiche d'Arrêt de Chantier &amp; Outlook</p>
+                    <p class="text-[11px] text-slate-500 leading-tight truncate">Fiche d'Arrêt de Chantier &amp; Outlook</p>
                 </div>
             </div>
 
-            <!-- Boutons d'action rapides visibles à droite sur mobile uniquement (< 640px) pour éviter tout écrasement -->
+            <!-- Boutons d'action rapides (Mobile < 640px : icône unique Lune/Soleil + RaZ) -->
             <div class="flex sm:hidden items-center gap-1.5 shrink-0">
                 <button type="button"
                         id="btnToggleDarkModeMobile"
@@ -168,7 +168,7 @@
             </div>
         </div>
 
-        <!-- Boutons d'action sur tablette / ordinateur (sm: et plus — strictement identique à l'original) -->
+        <!-- Boutons d'action (Tablette / Ordinateur sm: et plus — inchangé) -->
         <div class="hidden sm:flex items-center gap-2 shrink-0">
             <button type="button"
                     id="btnToggleDarkMode"
@@ -247,22 +247,23 @@
             </div>
         </div>
 
+        <!-- Lieu & Précision côte à côte sur la même ligne sur mobile et desktop -->
         <div class="space-y-1.5">
             <label class="block text-[11px] font-semibold text-slate-600">Lieu (Gare / Station ou saisie libre)</label>
-            <div class="flex flex-wrap items-center gap-2">
-                <div id="lieuBox" class="inline-flex items-center gap-1.5 bg-white border border-slate-300 px-2.5 py-1 rounded-xl shadow-2xs min-h-[42px] shrink-0">
+            <div class="flex flex-nowrap items-center gap-1.5 sm:gap-2">
+                <div id="lieuBox" class="inline-flex items-center gap-1 sm:gap-1.5 bg-white border border-slate-300 px-2 sm:px-2.5 py-1 rounded-xl shadow-2xs min-h-[42px] shrink-0">
                     <span class="text-red-600 flex items-center justify-center shrink-0" title="Localisation">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                     </span>
                     <div class="relative inline-flex items-center min-h-[32px]">
-                        <span id="lieuDisplay" class="pointer-events-none inline-flex items-center pr-5 text-xs font-semibold text-slate-600 whitespace-nowrap">- Gare / Station -</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none w-3.5 h-3.5 text-slate-500 absolute right-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                        <span id="lieuDisplay" class="pointer-events-none inline-flex items-center pr-4 sm:pr-5 text-xs font-semibold text-slate-600 whitespace-nowrap">- Gare / Station -</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="pointer-events-none w-3.5 h-3.5 text-slate-500 absolute right-0 sm:right-0.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                         <select id="lieuSelect" aria-label="Sélectionner une gare ou station" style="padding: 6px 14px;" class="lieu-select absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" onchange="onLieuSelectChange()">
                             <option value="">- Gare / Station -</option>
                         </select>
                     </div>
                 </div>
-                <input type="text" id="lieuCustom" placeholder="Précision lieu / voie / local (ou saisie libre)..." class="flex-1 min-w-[180px] border border-slate-300 px-2.5 py-2 rounded-xl bg-white text-sm min-h-[42px]" oninput="onLieuCustomInput()">
+                <input type="text" id="lieuCustom" placeholder="Précision lieu / voie / local..." class="flex-1 min-w-0 sm:min-w-[180px] border border-slate-300 px-2.5 py-2 rounded-xl bg-white text-sm min-h-[42px]" oninput="onLieuCustomInput()">
             </div>
         </div>
     </div>
@@ -322,7 +323,7 @@
             <textarea id="conclusion" placeholder="Décrire les constats détaillés et les actions correctives exigées avant reprise..." class="w-full border border-slate-300 p-2.5 rounded-lg h-24 bg-white text-sm" oninput="updateFiche()"></textarea>
         </div>
 
-        <!-- Switch STOP/GO + Horaire sur une seule ligne même sur mobile étroit -->
+        <!-- Switch STOP/GO + Horaire sur une seule ligne même sur mobile -->
         <div class="bg-white border border-slate-200 px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl flex flex-nowrap items-center justify-between gap-1.5 sm:gap-2">
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button type="button"
